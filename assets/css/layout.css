@@ -1,43 +1,6 @@
-:root {
-  --bg-gradient-start: #050816;
-  --bg-gradient-end: #15172b;
-  --accent: #5ac8fa;
-  --accent-soft: rgba(90, 200, 250, 0.25);
-  --text-main: #f5f6fa;
-  --text-muted: #a5a9c3;
-  --border-glass: rgba(255, 255, 255, 0.18);
-  --glass-bg: rgba(15, 17, 35, 0.72);
-  --glass-bg-soft: rgba(25, 27, 55, 0.62);
-  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.4);
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --transition-fast: 0.18s ease-out;
-  --transition-med: 0.24s ease-out;
-}
-
-/* Reset (minimal) */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  background: #000;
-  color: var(--text-main);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* Background gradient */
+/* ===========================
+   Background gradient
+   =========================== */
 
 .bg-gradient {
   position: fixed;
@@ -56,20 +19,23 @@ body {
   z-index: -2;
 }
 
-/* App Shell */
+/* ===========================
+   App Shell (mobile first)
+   =========================== */
 
 .app-shell {
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-/* Sidebar */
+/* Sidebar – mobile: offcanvas */
 
 .sidebar {
-  position: sticky;
-  top: 0;
-  align-self: flex-start;
-  width: 260px;
+  position: fixed;
+  inset: 0;
+  width: 230px;
+  max-width: 80%;
   padding: 18px 16px 18px 18px;
   display: flex;
   flex-direction: column;
@@ -80,6 +46,12 @@ body {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   z-index: 20;
+  transform: translateX(-100%);
+  transition: transform var(--transition-med);
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
 }
 
 .sidebar__header {
@@ -162,6 +134,7 @@ body {
   transform: translateX(2px);
 }
 
+.sidebar-nav__link--active,
 .nav-link.active {
   background: rgba(90, 200, 250, 0.1);
   color: #ffffff;
@@ -216,7 +189,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 24px;
+  padding: 12px 16px;
   background: linear-gradient(
     to bottom,
     rgba(5, 8, 22, 0.96),
@@ -228,17 +201,17 @@ body {
 }
 
 .topbar__title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-/* Menu button (mobile) */
+/* Menu button (mobile first) */
 
 .topbar__menu-btn {
-  display: none;
+  display: inline-flex;
   padding: 6px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -252,9 +225,10 @@ body {
   height: 2px;
   border-radius: 999px;
   background: #ffffff;
-  + span {
-    margin-top: 3px;
-  }
+}
+
+.topbar__menu-btn span + span {
+  margin-top: 3px;
 }
 
 /* Topbar actions */
@@ -278,8 +252,9 @@ body {
 /* Content */
 
 .content {
-  padding: 10px 24px 32px 24px;
+  padding: 10px 16px 28px 16px;
   max-width: 1080px;
+  margin: 0 auto;
 }
 
 /* Sections */
@@ -290,154 +265,55 @@ body {
 }
 
 .section h2 {
-  font-size: 22px;
+  font-size: 20px;
   margin-bottom: 8px;
 }
 
-.section > p {
-  color: var(--text-muted);
-  font-size: 14px;
-  max-width: 780px;
-}
+/* ===========================
+   Responsive layout
+   =========================== */
 
-/* Cards */
-
-.card {
-  margin-top: 16px;
-  padding: 16px 18px;
-  border-radius: var(--radius-lg);
-  background: rgba(11, 13, 30, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: var(--shadow-soft);
-}
-
-.card h3 {
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 16px;
-}
-
-.card ul {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 14px;
-}
-
-.card li + li {
-  margin-top: 4px;
-}
-
-/* Callout card */
-
-.callout {
-  border-left: 3px solid var(--accent);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
-}
-
-/* Code blocks */
-
-pre {
-  margin: 10px 0 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: radial-gradient(
-      circle at top left,
-      rgba(90, 200, 250, 0.18),
-      transparent 55%
-    ),
-    rgba(6, 9, 25, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  overflow-x: auto;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-code {
-  font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
-}
-
-/* Buttons (example component styling) */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: radial-gradient(
-      circle at top left,
-      rgba(90, 200, 250, 0.3),
-      transparent 55%
-    ),
-    rgba(15, 17, 35, 0.95);
-  color: #ffffff;
-  font-size: 13px;
-  cursor: pointer;
-  transition: transform var(--transition-fast),
-    box-shadow var(--transition-fast), background var(--transition-fast);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
-}
-
-.btn--primary {
-  border-color: rgba(90, 200, 250, 0.7);
-}
-
-/* Responsive */
-
-@media (max-width: 960px) {
-  .sidebar {
-    width: 230px;
-  }
-}
-
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .app-shell {
-    position: relative;
+    flex-direction: row;
   }
 
   .sidebar {
-    position: fixed;
-    left: 0;
+    position: sticky;
     top: 0;
-    bottom: 0;
-    transform: translateX(-100%);
-    transition: transform var(--transition-med);
+    align-self: flex-start;
+    width: 230px;
+    max-width: none;
+    transform: none;
   }
 
-  .sidebar.is-open {
-    transform: translateX(0);
+  .topbar {
+    padding: 14px 24px;
   }
 
-  .topbar__menu-btn {
-    display: inline-flex;
-  }
-
-  .content {
-    padding-inline: 16px;
-  }
-}
-
-@media (max-width: 480px) {
   .topbar__title {
-    font-size: 14px;
-  }
-
-  .section h2 {
     font-size: 18px;
   }
 
-  .card {
-    padding: 14px 14px;
+  .topbar__menu-btn {
+    display: none;
   }
 
-  pre {
-    font-size: 11px;
+  .content {
+    padding: 10px 24px 32px 24px;
+  }
+
+  .section h2 {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 960px) {
+  .sidebar {
+    width: 260px;
+  }
+
+  .content {
+    max-width: 1120px;
   }
 }
