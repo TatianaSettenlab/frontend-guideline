@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Frontend Guidelines</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar__header">
+          <div class="sidebar__logo">FG</div>
+          <div class="sidebar__title">
+            <span class="sidebar__company">Company Name</span>
+            <span class="sidebar__subtitle">Frontend Guidelines</span>
+          </div>
+        </div>
+
+        <nav class="sidebar__nav">
+          <button class="nav-link active" data-target="intro">
+            Introduction
+          </button>
+          <button class="nav-link" data-target="html-standards">
+            HTML Standards
+          </button>
+          <button class="nav-link" data-target="css-standards">
+            CSS & Naming
+          </button>
+          <button class="nav-link" data-target="components">Components</button>
+          <button class="nav-link" data-target="sliders">
+            Sliders & Carousels
+          </button>
+          <button class="nav-link" data-target="animations">Animations</button>
+          <button class="nav-link" data-target="best-practices">
+            Best Practices
+          </button>
+        </nav>
+
+        <div class="sidebar__footer">
+          <span class="sidebar__version">v1.0.0</span>
+          <span class="sidebar__lang">EN</span>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="main">
+        <!-- Top bar -->
+        <header class="topbar">
+          <button
+            class="topbar__menu-btn"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+          >
+            <!-- simple burger icon -->
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <h1 class="topbar__title">Frontend Guidelines</h1>
+
+          <div class="topbar__actions">
+            <!-- Theme toggle placeholder -->
+            <button
+              class="topbar__action-btn"
+              id="themeToggle"
+              aria-label="Toggle theme"
+            >
+              🌗
+            </button>
+          </div>
+        </header>
+
+        <!-- Content area -->
+        <main class="content">
+          <!-- Intro -->
+          <section class="section" id="intro">
+            <h2>Introduction</h2>
+            <p>
+              This website defines the official frontend guidelines for our
+              company. It is used by all frontend developers in Japan and
+              Uzbekistan to keep HTML, CSS, and JavaScript consistent across
+              projects.
+            </p>
+            <div class="card callout">
+              <h3>Goals</h3>
+              <ul>
+                <li>Ensure consistent code style and structure.</li>
+                <li>Make onboarding new developers easier.</li>
+                <li>
+                  Share reusable patterns for components, sliders, and
+                  animations.
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- HTML Standards -->
+          <section class="section" id="html-standards">
+            <h2>HTML Standards</h2>
+            <p>
+              We use semantic, accessible HTML as a default. Avoid using
+              <code>&lt;div&gt;</code> when a more specific element exists.
+            </p>
+            <div class="card">
+              <h3>Basic Rules</h3>
+              <ul>
+                <li>
+                  Always set <code>&lt;html lang="en"&gt;</code> (or correct
+                  language code).
+                </li>
+                <li>
+                  Use semantic elements: <code>header</code>, <code>main</code>,
+                  <code>section</code>, <code>nav</code>, <code>footer</code>.
+                </li>
+                <li>
+                  All images must have meaningful <code>alt</code> attributes.
+                </li>
+                <li>
+                  Forms must be accessible: use <code>label</code> linked with
+                  <code>for</code>/<code>id</code>.
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Example: Semantic Layout</h3>
+              <pre><code>&lt;header class="site-header"&gt;
+  &lt;nav class="site-nav"&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section aria-labelledby="section-title"&gt;
+    &lt;h1 id="section-title"&gt;Page Title&lt;/h1&gt;
+    &lt;p&gt;Content...&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class="site-footer"&gt;...&lt;/footer&gt;
+</code></pre>
+            </div>
+          </section>
+
+          <!-- CSS Standards -->
+          <section class="section" id="css-standards">
+            <h2>CSS & Naming</h2>
+            <p>
+              For consistency, we use a BEM-like naming convention and avoid
+              deeply nested selectors.
+            </p>
+            <div class="card">
+              <h3>Naming Rules</h3>
+              <ul>
+                <li>
+                  Use lowercase with hyphens: <code>.main-nav</code>,
+                  <code>.card-header</code>.
+                </li>
+                <li>
+                  Blocks, elements, modifiers follow BEM: <code>.card</code>,
+                  <code>.card__title</code>, <code>.card--primary</code>.
+                </li>
+                <li>
+                  No IDs in CSS selectors (IDs only for JavaScript or
+                  accessibility).
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Example: BEM</h3>
+              <pre><code>&lt;article class="card card--primary"&gt;
+  &lt;h2 class="card__title"&gt;Title&lt;/h2&gt;
+  &lt;p class="card__text"&gt;Content...&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+              <pre><code>.card {
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card--primary {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.card__title {
+  font-weight: 600;
+}
+</code></pre>
+            </div>
+          </section>
+
+          <!-- Components -->
+          <section class="section" id="components">
+            <h2>Components</h2>
+            <p>
+              Reusable components must have a clear API (props/options) and
+              documented behavior.
+            </p>
+
+            <div class="card">
+              <h3>Buttons</h3>
+              <ul>
+                <li>Use <code>.btn</code> as a base class.</li>
+                <li>
+                  Variants: <code>.btn--primary</code>,
+                  <code>.btn--secondary</code>, <code>.btn--ghost</code>.
+                </li>
+                <li>Minimum hit area: 44x44px.</li>
+              </ul>
+
+              <pre><code>&lt;button class="btn btn--primary"&gt;Primary button&lt;/button&gt;
+</code></pre>
+            </div>
+
+            <div class="card">
+              <h3>Cards</h3>
+              <p>Example of a simple card component:</p>
+              <pre><code>&lt;article class="card"&gt;
+  &lt;h3 class="card__title"&gt;Card title&lt;/h3&gt;
+  &lt;p class="card__text"&gt;Short description...&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+            </div>
+          </section>
+
+          <!-- Sliders -->
+          <section class="section" id="sliders">
+            <h2>Sliders & Carousels</h2>
+            <p>
+              We use a unified approach for sliders (e.g. Swiper, Splide). This
+              section should explain how to initialize them and what options are
+              allowed.
+            </p>
+
+            <div class="card">
+              <h3>General Rules</h3>
+              <ul>
+                <li>
+                  Use one official library (e.g. Swiper) across all projects.
+                </li>
+                <li>
+                  Initialization code must be in a separate JS module or clearly
+                  named function.
+                </li>
+                <li>Provide keyboard navigation and focus states.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Example: Swiper Initialization (pseudo)</h3>
+              <pre><code>const slider = new Swiper('.js-main-slider', {
+  loop: true,
+  speed: 600,
+  slidesPerView: 1,
+  navigation: {
+    nextEl: '.js-main-slider-next',
+    prevEl: '.js-main-slider-prev',
+  },
+  pagination: {
+    el: '.js-main-slider-pagination',
+    clickable: true,
+  },
+});
+</code></pre>
+            </div>
+          </section>
+
+          <!-- Animations -->
+          <section class="section" id="animations">
+            <h2>Animations</h2>
+            <p>
+              Animations must support performance and not distract users. Prefer
+              CSS transitions and transforms. Heavy animations should be
+              optional.
+            </p>
+
+            <div class="card">
+              <h3>Rules</h3>
+              <ul>
+                <li>
+                  Use <code>transform</code> and <code>opacity</code> for smooth
+                  animations.
+                </li>
+                <li>Max duration for micro-interactions: 150–250ms.</li>
+                <li>Respect <code>prefers-reduced-motion</code> setting.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Example: Button Hover</h3>
+              <pre><code>.btn {
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+</code></pre>
+            </div>
+          </section>
+
+          <!-- Best Practices -->
+          <section class="section" id="best-practices">
+            <h2>Best Practices</h2>
+            <div class="card">
+              <h3>Do</h3>
+              <ul>
+                <li>Write self-explanatory class names.</li>
+                <li>Keep components small and reusable.</li>
+                <li>Document any non-standard behavior.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Don't</h3>
+              <ul>
+                <li>Don’t inline large chunks of CSS or JS into HTML.</li>
+                <li>
+                  Don’t use different libraries for the same task in one
+                  project.
+                </li>
+                <li>Don’t override guidelines without discussion.</li>
+              </ul>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
